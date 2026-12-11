@@ -1,0 +1,240 @@
+:root {
+  --bg: #141414;
+  --panel: #1e1e1e;
+  --panel-2: #282828;
+  --line: #3a3a3a;
+  --text: #ececec;
+  --muted: #9a9a9a;
+  --accent: #832131;
+  --accent-2: #6a1b28;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  flex: none;
+  padding: 18px 24px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header h1 { margin: 0; font-size: 1.35rem; }
+.app-header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 24px;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.results-area {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.field { margin-bottom: 18px; }
+
+.field h2 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.field h2 small { font-weight: 400; margin-left: 6px; }
+
+.segmented { display: flex; gap: 8px; }
+.segmented label { flex: 1; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span {
+  display: block;
+  text-align: center;
+  padding: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  cursor: pointer;
+}
+.segmented input:checked + span { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+.segmented input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+.picker { position: relative; }
+
+.picker input {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+}
+.picker input:disabled { opacity: 0.5; }
+.picker input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+
+.suggest {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.suggest li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.suggest li:hover, .suggest li.active { background: var(--accent-2); }
+.suggest .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sprite { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.tag .sprite { width: 28px; height: 28px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.tag-remove {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 999px;
+}
+.tag-remove:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+.type-toggles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.type-toggle {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.4;
+}
+.type-toggle[aria-pressed="true"] { opacity: 1; border-color: #fff; }
+
+.field input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+.actions { display: flex; gap: 8px; }
+
+button.primary {
+  flex: 1;
+  padding: 11px 0;
+  border-radius: 10px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #fff;
+}
+button.primary { background: var(--accent); }
+button.primary:hover:not(:disabled) { background: var(--accent-2); }
+button.primary:disabled { opacity: 0.5; cursor: default; }
+
+.summary { margin: 0 0 12px; color: var(--muted); }
+
+.results { display: grid; gap: 10px; }
+
+.result {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 120px;
+  gap: 12px;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.result-rank { color: var(--muted); font-weight: 700; text-align: center; }
+
+.result-members { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.member { display: flex; align-items: center; gap: 8px; min-width: 190px; }
+.member-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.member-name { font-weight: 600; }
+.member-ability { font-size: 0.72rem; color: #ffd37a; }
+.member-types { display: flex; gap: 4px; }
+
+.type-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.result-score { text-align: right; font-size: 0.85rem; color: var(--muted); }
+.result-score b { color: var(--text); font-size: 1.1rem; }
+
+.result details { grid-column: 2 / -1; }
+.result summary { cursor: pointer; color: var(--muted); font-size: 0.82rem; }
+
+.detail-block { margin-top: 8px; }
+.detail-block h3 { margin: 0 0 6px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.detail-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.hole { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; background: var(--panel-2); padding: 2px 8px 2px 2px; border-radius: 999px; }
+
+@media (max-width: 900px) {
+  html, body { height: auto; overflow: visible; }
+  body { display: block; }
+  .layout { grid-template-columns: 1fr; grid-template-rows: none; }
+  .panel, .results-area { overflow: visible; }
+  .result { grid-template-columns: 36px minmax(0, 1fr); }
+  .result-score { grid-column: 2; text-align: left; }
+}

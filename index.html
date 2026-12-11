@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイプ補完チェッカー</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="panel" aria-label="探索条件">
+    <div class="field">
+      <h2>人数</h2>
+      <div class="segmented">
+        <label><input type="radio" name="mode" value="pair" checked><span>2匹</span></label>
+        <label><input type="radio" name="mode" value="trio"><span>3匹</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <h2>固定ポケモン <small id="pinnedHint"></small></h2>
+      <div class="picker">
+        <input id="pinnedInput" type="text" placeholder="名前で検索（ローマ字可）" autocomplete="off" spellcheck="false">
+        <ul id="pinnedSuggest" class="suggest" hidden></ul>
+      </div>
+      <div id="pinnedTags" class="tags"></div>
+    </div>
+
+    <div class="field">
+      <h2>1体以上が受けられるタイプ</h2>
+      <div id="typeToggles" class="type-toggles"></div>
+    </div>
+
+    <div class="field" id="thresholdField" hidden>
+      <h2>最低点の下限 <small id="thresholdValue">-3</small></h2>
+      <input id="thresholdSlider" type="range" min="-3" max="0" step="1" value="-3">
+    </div>
+
+    <div class="field" id="sortField" hidden>
+      <h2>並び順</h2>
+      <div class="segmented">
+        <label><input type="radio" name="sort" value="penalty" checked><span>弱点ペナルティ順</span></label>
+        <label><input type="radio" name="sort" value="total"><span>合計点順</span></label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="runButton" class="primary" type="button">探索する</button>
+    </div>
+  </section>
+
+  <section id="resultsArea" class="results-area" aria-label="探索結果">
+    <p id="summary" class="summary">--条件を設定して「探索する」を押してください</p>
+    <div id="results" class="results"></div>
+  </section>
+</main>
+
+<script src="champions-data.js"></script>
+<script src="party-data.js"></script>
+<script src="typechart.js"></script>
+<script src="ability-effects.js"></script>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
